@@ -1,0 +1,78 @@
+{
+  "name": "alchemy-domain-vis",
+  "version": "0.1.0",
+  "description": "See an Alchemy Domain model as an event storming wall.",
+  "keywords": [
+    "alchemy",
+    "domain-driven-design",
+    "effect",
+    "event-sourcing",
+    "event-storming",
+    "visualization"
+  ],
+  "homepage": "https://github.com/SemStassen/alchemy-domain-vis#readme",
+  "bugs": "https://github.com/SemStassen/alchemy-domain-vis/issues",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SemStassen/alchemy-domain-vis.git",
+    "directory": "alchemy-domain-vis"
+  },
+  "bin": {
+    "alchemy-domain-vis": "./dist/bin.js"
+  },
+  "files": [
+    "src/**/*.ts",
+    "src/**/*.css",
+    "!src/board/main.ts",
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.css"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && vp build -c vite.board.config.ts",
+    "demo": "node --import tsx src/bin.ts test/fixtures/bank/Bank.model.ts --explore --no-editor-links -o ../docs/Bank.board.html"
+  },
+  "dependencies": {
+    "oxc-parser": "catalog:",
+    "tsx": "catalog:"
+  },
+  "devDependencies": {
+    "@alchemy.run/domain": "catalog:",
+    "@effect/platform-node": "catalog:",
+    "@effect/vitest": "catalog:",
+    "alchemy": "catalog:",
+    "effect": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@alchemy.run/domain": ">=2.0.0-beta.88",
+    "@effect/platform-node": "^4.2.0",
+    "effect": "^4.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@effect/platform-node": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

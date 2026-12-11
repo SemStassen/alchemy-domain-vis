@@ -1,0 +1,23 @@
+name: Bug report
+description: Something on the wall is wrong, missing or crashes.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got. A screenshot of the wall helps.
+    validations:
+      required: true
+  - type: textarea
+    id: model
+    attributes:
+      label: The model
+      description: The smallest Domain declarations that show it, or a link to a repo.
+      render: ts
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: alchemy-domain-vis, @alchemy.run/domain, effect, node
+      placeholder: 0.1.0, 2.0.0-beta.88, 4.2.1, 24

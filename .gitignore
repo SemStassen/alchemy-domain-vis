@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+*.board.html
+!docs/**/*.board.html
+.DS_Store
